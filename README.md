@@ -21,9 +21,3 @@ iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx-spicet
 ```
 
 Or download and run [spotx-spicetify.ps1](spotx-spicetify.ps1) / [spotx-spicetify.bat](spotx-spicetify.bat).
-
-Notes:
-
-- Close Spotify before running.
-- Order matters: SpotX must run first, Spicetify last.
-- If Spotify shows a black window, quit Spotify and re-run.
