@@ -1,7 +1,7 @@
 # SpotX installer for the Spotify desktop client on Windows.
 #
 # Usage (PowerShell):
-#   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; iwr -useb 'https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx.ps1' | iex
+#   iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx.ps1 | iex
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 

@@ -9,7 +9,7 @@
 # Spotify must be closed during both steps.
 #
 # Usage (PowerShell):
-#   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; iwr -useb 'https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx-spicetify.ps1' | iex
+#   iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx-spicetify.ps1 | iex
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
