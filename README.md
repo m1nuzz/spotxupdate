@@ -2,7 +2,9 @@
 
 [SpotX](https://github.com/SpotX-Official/SpotX) installer for the Spotify desktop client on Windows.
 
-## Install SpotX
+## Install / Update SpotX
+
+Installs or updates SpotX. Safe to re-run.
 
 ```
 iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx.ps1 | iex
@@ -10,9 +12,9 @@ iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx.ps1 | 
 
 Or download and run [spotx.ps1](spotx.ps1) / [spotx.bat](spotx.bat).
 
-## Install SpotX + Spicetify
+## Install / Update SpotX + Spicetify
 
-SpotX first, then [Spicetify](https://github.com/spicetify/cli) + [Marketplace](https://github.com/spicetify/marketplace) via [spicetify-easy-install](https://github.com/m1nuzz/spicetify-easy-install).
+Installs or updates SpotX first, then [Spicetify](https://github.com/spicetify/cli) + [Marketplace](https://github.com/spicetify/marketplace) via [spicetify-easy-install](https://github.com/m1nuzz/spicetify-easy-install). Re-running updates everything. Safe to re-run.
 
 ```
 iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx-spicetify.ps1 | iex
