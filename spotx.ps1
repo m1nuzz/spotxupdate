@@ -1,40 +1,37 @@
-# SpotX installer for the Spotify desktop client on Windows.
+# SpotX-only installer/updater for the Spotify desktop client on Windows.
+#
+# Delegates to spotx-spicetify.ps1 in SpotX-only mode. That script stops
+# Spotify, restores pristine files when the client was patched or modified by
+# Spicetify, runs SpotX non-interactively, verifies the patch, and restarts
+# Spotify. Safe to re-run from stock, SpotX-only, or Spicetify-applied state.
 #
 # Usage (PowerShell):
 #   iwr -useb https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx.ps1 | iex
 
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+& {
+    $ErrorActionPreference = 'Stop'
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-function Get-RemoteScriptText {
-    param([string]$Url)
-    $response = Invoke-WebRequest -UseBasicParsing -Uri $Url
-    if ($response.Content -is [byte[]]) {
-        return [System.Text.Encoding]::UTF8.GetString($response.Content)
-    }
-    return [string]$response.Content
-}
-
-# Line for changing spotx parameters, each parameter should be separated by a space
-$spotxParams = '-new_theme -confirm_spoti_recomended_over -podcasts_off -block_update_on -start_spoti'
-
-$spotxUrl = 'https://raw.githubusercontent.com/SpotX-Official/spotx-official.github.io/main/run.ps1'
-$spotxMirrorUrl = 'https://spotx-official.github.io/run.ps1'
-
-Write-Host 'Downloading SpotX installer...' -NoNewline
-try {
+    $wrapperUrl = 'https://raw.githubusercontent.com/m1nuzz/spotxupdate/main/spotx-spicetify.ps1'
     try {
-        $loader = Get-RemoteScriptText -Url $spotxUrl
-    } catch {
-        Write-Host ' primary failed, using mirror...' -NoNewline
-        $spotxParams += ' -m'
-        $loader = Get-RemoteScriptText -Url $spotxMirrorUrl
+        $response = Invoke-WebRequest -UseBasicParsing -Uri ($wrapperUrl + '?t=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()) -TimeoutSec 60
+        if ($response.Content -is [byte[]]) {
+            $code = [System.Text.Encoding]::UTF8.GetString($response.Content)
+        }
+        else {
+            $code = [string]$response.Content
+        }
     }
-    Write-Host ' OK' -ForegroundColor Green
-} catch {
-    Write-Host ' ERROR' -ForegroundColor Red
-    throw "Could not download the SpotX installer: $($_.Exception.Message)"
-}
+    catch {
+        throw "Could not download the SpotX updater: $($_.Exception.Message)"
+    }
+    if ([string]::IsNullOrWhiteSpace($code)) { throw 'Downloaded an empty SpotX updater script.' }
 
-# Same invocation as the official one-liner: the script text is executed and
-# $spotxParams is passed to it as separate arguments.
-Invoke-Expression "& { $loader } $spotxParams"
+    $env:SPOTXUPDATE_SPOTX_ONLY = '1'
+    try {
+        Invoke-Expression $code
+    }
+    finally {
+        Remove-Item Env:\SPOTXUPDATE_SPOTX_ONLY -ErrorAction SilentlyContinue
+    }
+}
